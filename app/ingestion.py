@@ -7,8 +7,8 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DOCUMENT_PATH = PROJECT_ROOT / "data" / "sample_docs" / "api_guide.txt"
 
-CHUNK_SIZE = 200
-CHUNK_OVERLAP = 50
+CHUNK_SIZE = 500
+CHUNK_OVERLAP = 100
 SUPPORTED_EXTENSIONS = {".txt", ".md", ".pdf"}
 
 
@@ -54,6 +54,15 @@ def split_document(
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=CHUNK_SIZE,
         chunk_overlap=CHUNK_OVERLAP,
+        separators=[
+        "\n## ",
+        "\n### ",
+        "\n\n",
+        "\n",
+        ". ",
+        " ",
+        "",
+    ],
         add_start_index=True,
     )
 

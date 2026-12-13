@@ -14,8 +14,8 @@ from .vector_store import Chroma, get_vector_store
 
 logger = logging.getLogger(__name__)
 
-DENSE_K = 10
-SPARSE_K = 10
+DENSE_K = 12
+SPARSE_K = 12
 RERANK_TOP_K = 5
 RRF_CONSTANT = 60
 RERANK_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"

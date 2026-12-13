@@ -37,11 +37,14 @@ These values are character-based, not token-based.
 
 ### 2. Embeddings and persistent vector storage
 
--   Uses `sentence-transformers/all-MiniLM-L6-v2` through
-    `HuggingFaceEmbeddings`.
--   Generates embeddings locally.
+-   Uses Google's `gemini-embedding-001` model with 768-dimensional
+    embeddings.
+-   Generates document and query embeddings through the Gemini API.
 -   Stores document text, embeddings, metadata, and IDs in ChromaDB.
--   Uses the persistent collection `sentinel_documents`.
+-   Uses the persistent collection
+    `sentinel_documents_gemini_embedding_001_768`.
+-   Keeps embeddings from other models in separate Chroma collections;
+    documents are re-indexed into this collection on startup.
 -   Generates deterministic chunk IDs using source information, content
     hashes, and chunk indexes.
 -   Supports re-indexing, stale-chunk removal, and document deletion.
@@ -132,8 +135,7 @@ when explicitly requested or when encyclopedic external background is
 explicitly requested. General educational or historical questions do not
 automatically require Wikipedia.
 
-The graph's routing logic treats explicit web-search and calculator
-requirements separately from local evidence sufficiency. A Wikipedia
+The graph's routing logic treats explicit web-search requirements separately from local evidence sufficiency. A Wikipedia
 selection alone does not override a sufficient internal-document answer.
 
 External tools:
@@ -147,9 +149,6 @@ External tools:
   `wikipedia_search`                  Searches Wikipedia and returns page
                                       summaries and URLs.
 
-  `calculator`                        Evaluates supported mathematical
-                                      expressions using a restricted
-                                      AST-based evaluator.
   -----------------------------------------------------------------------
 
 Internal document retrieval is a dedicated LangGraph node. The
@@ -378,11 +377,12 @@ monitoring aggregates request outcomes and stage timings.
                                                   conditional routing,
                                                   and tool loop
 
-  Embeddings              Sentence Transformers   Local semantic
-                                                  embeddings
+  Embeddings              Gemini embedding-001    768-dimensional
+                                                  semantic embeddings
 
-  Embedding integration   HuggingFaceEmbeddings   Loads and invokes the
-                                                  embedding model
+  Embedding integration   GeminiEmbeddings        Calls the Gemini API
+                                                  for document and query
+                                                  embeddings
 
   Vector database         ChromaDB                Persistent vector
                                                   storage
@@ -478,7 +478,7 @@ contains persisted vector-store data.
                                       assessment.
 
   `app/agent_tools.py`                Implements web search, Wikipedia
-                                      search, calculator, and the
+                                      search, and the
                                       document RAG tool helper.
 
   `app/graph.py`                      Defines the parallel

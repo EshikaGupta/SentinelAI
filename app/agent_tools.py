@@ -102,7 +102,7 @@ def web_search(query: str) -> str:
     try:
         results = DDGS().text(
             query,
-            max_results=5,
+            max_results=4,
         )
 
         results = list(results)
@@ -181,76 +181,76 @@ def wikipedia_search(query: str) -> str:
 # 4. CALCULATOR TOOL
 # --------------------------------------------------
 
-_ALLOWED_OPERATORS = {
-    ast.Add: operator.add,
-    ast.Sub: operator.sub,
-    ast.Mult: operator.mul,
-    ast.Div: operator.truediv,
-    ast.Pow: operator.pow,
-    ast.Mod: operator.mod,
-    ast.FloorDiv: operator.floordiv,
-    ast.UAdd: operator.pos,
-    ast.USub: operator.neg,
-}
+# _ALLOWED_OPERATORS = {
+#     ast.Add: operator.add,
+#     ast.Sub: operator.sub,
+#     ast.Mult: operator.mul,
+#     ast.Div: operator.truediv,
+#     ast.Pow: operator.pow,
+#     ast.Mod: operator.mod,
+#     ast.FloorDiv: operator.floordiv,
+#     ast.UAdd: operator.pos,
+#     ast.USub: operator.neg,
+# }
 
 
-def _safe_calculate(node):
-    if isinstance(node, ast.Constant):
-        if isinstance(node.value, (int, float)):
-            return node.value
-        raise ValueError("Only numeric values are allowed.")
+# def _safe_calculate(node):
+#     if isinstance(node, ast.Constant):
+#         if isinstance(node.value, (int, float)):
+#             return node.value
+#         raise ValueError("Only numeric values are allowed.")
 
-    if isinstance(node, ast.BinOp):
-        op = _ALLOWED_OPERATORS.get(type(node.op))
+#     if isinstance(node, ast.BinOp):
+#         op = _ALLOWED_OPERATORS.get(type(node.op))
 
-        if op is None:
-            raise ValueError("Unsupported mathematical operation.")
+#         if op is None:
+#             raise ValueError("Unsupported mathematical operation.")
 
-        left = _safe_calculate(node.left)
-        right = _safe_calculate(node.right)
+#         left = _safe_calculate(node.left)
+#         right = _safe_calculate(node.right)
 
-        if isinstance(node.op, ast.Pow) and abs(right) > 100:
-            raise ValueError("Exponent is too large.")
+#         if isinstance(node.op, ast.Pow) and abs(right) > 100:
+#             raise ValueError("Exponent is too large.")
 
-        result = op(left, right)
+#         result = op(left, right)
 
-        if abs(result) > 1e100:
-            raise ValueError("Result is too large.")
+#         if abs(result) > 1e100:
+#             raise ValueError("Result is too large.")
 
-        return result
+#         return result
 
-    if isinstance(node, ast.UnaryOp):
-        op = _ALLOWED_OPERATORS.get(type(node.op))
+#     if isinstance(node, ast.UnaryOp):
+#         op = _ALLOWED_OPERATORS.get(type(node.op))
 
-        if op is None:
-            raise ValueError("Unsupported operation.")
+#         if op is None:
+#             raise ValueError("Unsupported operation.")
 
-        return op(_safe_calculate(node.operand))
+#         return op(_safe_calculate(node.operand))
 
-    raise ValueError("Invalid mathematical expression.")
+#     raise ValueError("Invalid mathematical expression.")
 
 
-@tool
-def calculator(expression: str) -> str:
-    """
-    Evaluate mathematical expressions involving addition,
-    subtraction, multiplication, division, powers, modulo,
-    and parentheses.
+# @tool
+# def calculator(expression: str) -> str:
+#     """
+#     Evaluate mathematical expressions involving addition,
+#     subtraction, multiplication, division, powers, modulo,
+#     and parentheses.
 
-    Use this tool whenever an accurate numerical calculation
-    is needed instead of calculating mentally.
-    """
-    try:
-        if len(expression) > 200:
-            return "Expression is too long."
+#     Use this tool whenever an accurate numerical calculation
+#     is needed instead of calculating mentally.
+#     """
+#     try:
+#         if len(expression) > 200:
+#             return "Expression is too long."
 
-        tree = ast.parse(expression, mode="eval")
-        result = _safe_calculate(tree.body)
+#         tree = ast.parse(expression, mode="eval")
+#         result = _safe_calculate(tree.body)
 
-        return json.dumps({
-            "expression": expression,
-            "result": result,
-        })
+#         return json.dumps({
+#             "expression": expression,
+#             "result": result,
+#         })
 
-    except Exception as exc:
-        return f"Calculation failed: {str(exc)}"
+#     except Exception as exc:
+#         return f"Calculation failed: {str(exc)}"

@@ -2,6 +2,7 @@ beautifulsoup4==4.15.0
 chromadb==1.5.9
 datasets==5.1.0
 fastapi==0.161.1
+ddgs
 gitdb==4.0.12
 GitPython==3.2.1
 google-api-core==2.43.2

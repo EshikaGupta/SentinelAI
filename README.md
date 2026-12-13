@@ -30,7 +30,7 @@ Current configuration:
 
 ``` python
 CHUNK_SIZE = 500
-CHUNK_OVERLAP = 50
+CHUNK_OVERLAP = 100
 ```
 
 These values are character-based, not token-based.
@@ -118,7 +118,7 @@ The workflow follows a retrieval-first architecture:
     external information is required, the graph generates a
     document-grounded answer. Otherwise, it invokes the research agent.
 5.  **Research agent:** Uses Gemini tool calling to decide whether
-    external research or calculation is needed.
+    external research needed.
 6.  **Tool execution:** LangGraph's `ToolNode` executes requested
     external tools and returns results to the research agent.
 7.  **Finalization:** Produces a final response when the research
@@ -129,8 +129,8 @@ evaluation. The planner does not decide whether internal documents
 should be searched.
 
 The external-intent planner uses structured output through a separately
-configurable Gemini model. It identifies requirements for web search,
-Wikipedia, and calculations. The planner prompt selects Wikipedia only
+configurable Gemini model. It identifies requirements for web search and
+Wikipedia. The planner prompt selects Wikipedia only
 when explicitly requested or when encyclopedic external background is
 explicitly requested. General educational or historical questions do not
 automatically require Wikipedia.
@@ -399,9 +399,6 @@ monitoring aggregates request outcomes and stage timings.
 
   Background knowledge    Wikipedia Python        Wikipedia search and
                           library                 summaries
-
-  Calculation             Python AST and operator Restricted mathematical
-                                                  expression evaluation
 
   Observability           LangSmith               LLM and workflow
                                                   tracing
@@ -729,7 +726,7 @@ service.
     starts or the corpus changes.
 -   **In-memory monitoring:** Custom metrics reset on restart and are
     not shared across multiple workers.
--   **Local inference overhead:** Embedding and CrossEncoder models run
+-   **Local inference overhead:** CrossEncoder model runs
     locally and can add CPU and memory overhead.
 -   **External model dependency:** Gemini calls require network access,
     valid credentials, and available API quota.
@@ -748,8 +745,7 @@ service.
 -   **Planner classification:** External-intent planning uses structured
     LLM output. Its decisions depend on the configured planner model and
     prompt and can occasionally select or miss an external tool.
--   **Security:** Input validation and restricted calculator evaluation
-    are useful safeguards, but they do not replace authentication,
+-   **Security:** Input validation is a useful safeguards, but it does not replace authentication,
     authorization, rate limiting, comprehensive file validation, or
     prompt-injection testing.
 -   **Retrieval tuning:** Chunk sizes, candidate counts, and model
